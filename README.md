@@ -24,23 +24,19 @@
 <p>
   <a href="https://arxiv.org/abs/2605.06127"><img src="https://img.shields.io/badge/arXiv-2605.06127-B31B1B?style=flat-square" alt="arXiv: 2605.06127"></a>
   <a href="https://arxiv.org/pdf/2605.06127"><img src="https://img.shields.io/badge/Paper-PDF-2563EB?style=flat-square" alt="Read the paper PDF"></a>
-  <a href="#release-status"><img src="https://img.shields.io/badge/Code-Coming%20soon-D97706?style=flat-square" alt="Code: coming soon"></a>
+  <a href="#release-status"><img src="https://img.shields.io/badge/Code-PyTorch-167D53?style=flat-square" alt="PyTorch implementation"></a>
 </p>
 
 **Image-conditioned components. Token-dependent restoration.**
 
-[Overview](#overview) · [Release status](#release-status) · [Citation](#citation)
+[Overview](#overview) · [Quick start](#quick-start) · [Release status](#release-status) · [Citation](#citation)
 
 </div>
 
 ---
 
-> [!NOTE]
-> **Coming soon.** We are preparing the code, model checkpoints, and reproduction instructions for release. This repository currently serves as the project landing page.
-
 ## Overview
 
-<!-- Source: sub/figs/fig2v3.png in the author-provided paper sources. Original resolution; composited on white for dark-mode readability. -->
 <p align="center">
   <a href="assets/architecture.png">
     <img src="assets/architecture.png" width="100%" alt="CEA architecture: a U-shaped restoration backbone, a Cross-Attention Hyper-Adapter generating routing bases and residual directions, and token-dependent continuous expert assembly.">
@@ -60,17 +56,37 @@ A lightweight **Cross-Attention Hyper-Adapter** probes intermediate spatial feat
 | **Dynamic low-rank factors** | Compact routing bases and residual directions are generated for each input. |
 | **Continuous assembly** | Spatial tokens combine the generated components through dense signed affinities. |
 
-The work evaluates restoration on **AIO-3**, **AIO-5**, and **CDD-11**, with additional evaluation on real-captured **WeatherBench** images in the accompanying manuscript.
+This repository includes training and evaluation for **AIO-3**, **AIO-5**, and **CDD-11**.
+
+## Quick start
+
+From the repository root, install CEA-IR in a Python 3.11+ environment.
+Place the AIO data under `datasets/AIO` using the [dataset layout](docs/training.md#dataset-layouts).
+
+```sh
+python -m pip install -e .
+cea-train --config configs/aio3.toml --data datasets/AIO --output runs/aio3 --global-batch 4
+```
+
+This trains CEA-IR-S with a global batch of four. The trainer saves
+`runs/aio3/last.pt` after each epoch. To restore an RGB image, pass that
+checkpoint and the path to the input image.
+
+```sh
+cea-restore --checkpoint runs/aio3/last.pt --input input.png --output restored.png
+```
+
+The [training guide](docs/training.md) covers AIO-3, AIO-5, CDD-11 and custom
+pairs, including multi-GPU training, resuming a run and evaluating a checkpoint.
 
 ## Release status
 
 | Resource | Status |
 | :--- | :--- |
 | Paper | [Available on arXiv](https://arxiv.org/abs/2605.06127) |
-| Model implementation | Coming soon |
-| Model checkpoints | Coming soon |
-| Training and evaluation configurations | Coming soon |
-| Setup, dataset preparation, and inference guides | Coming soon |
+| Model implementation | [CEA-IR-S and CEA-IR in PyTorch](src/cea_ir/models/) |
+| Training configurations | [AIO-3](configs/aio3.toml) · [AIO-5](configs/aio5.toml) · [CDD-11](configs/cdd11.toml) |
+| Setup, data layouts, evaluation and inference | [Training guide](docs/training.md) |
 
 ## Citation
 
@@ -91,4 +107,4 @@ If you find this work useful in your research, please consider citing our paper:
 
 ## License
 
-License information for the code and model weights will accompany the public release.
+Code licensing is pending confirmation by the authors.

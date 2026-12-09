@@ -1,0 +1,12 @@
+dataset = "aio5"
+epochs = 120
+scale = "small"
+global_batch = 64
+lr = 0.0005
+optimizer = "adamw"
+weight_decay = 0.01
+fft_mode = "complex"
+fft_weight = 0.1
+crop = 128
+final_crop = 192
+seed = 42

@@ -1,0 +1,4 @@
+include CONTRIBUTING.md
+include assets/architecture.png
+include configs/*.toml
+include docs/training.md

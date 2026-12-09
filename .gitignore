@@ -19,7 +19,23 @@ output/
 outputs/
 runs/
 wandb/
+logs/
+*.log
+*log.csv
+*log.jsonl
+run.json
+events.out.tfevents.*
 *.pt
 *.pth
 *.ckpt
 *.safetensors
+
+# Packaging and local model artifacts
+*.egg-info/
+build/
+dist/
+*.bin
+*.onnx
+*.npz
+*.tar
+.*.train.lock

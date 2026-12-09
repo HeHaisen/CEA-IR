@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cea-ir"
+version = "0.1.0"
+description = "Continuous Expert Assembly for all-in-one image restoration"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["torch>=2.1", "filelock>=3.12", "numpy>=1.24", "Pillow>=9.1", "scikit-image>=0.20"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+cea-train = "cea_ir.train:main"
+cea-evaluate = "cea_ir.evaluate:main"
+cea-restore = "cea_ir.inference:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
